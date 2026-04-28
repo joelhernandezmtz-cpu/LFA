@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joel Hernández — Propuesta LFA 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --negro: #0d0d0d;
+  --rojo: #C8102E;
+  --azul: #002244;
+  --azul-medio: #1A3A6B;
+  --gris: #f5f5f3;
+  --gris-mid: #888;
+  --blanco: #ffffff;
+  --oro: #C99A2E;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #1a1a1a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 24px 16px;
+}
+
+/* SLIDE BASE */
+.slide {
+  width: 960px;
+  min-height: 540px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* ─── SLIDE 1: PORTADA ─── */
+.s1 {
+  background: var(--azul);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+}
+.s1-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #002244 0%, #001530 60%, #0d0d0d 100%);
+}
+.s1-stripe {
+  position: absolute;
+  top: 0; right: 0;
+  width: 320px; height: 100%;
+  background: var(--rojo);
+  clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
+}
+.s1-stripe-2 {
+  position: absolute;
+  top: 0; right: 0;
+  width: 200px; height: 100%;
+  background: rgba(0,0,0,0.3);
+  clip-path: polygon(35% 0, 100% 0, 100% 100%, 10% 100%);
+}
+.s1-content {
+  position: relative; z-index: 2;
+  padding: 52px 56px 48px;
+}
+.s1-eyebrow {
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 20px;
+}
+.s1-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px;
+  color: white;
+  line-height: 0.9;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+.s1-title {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin-bottom: 32px;
+}
+.s1-tag {
+  display: inline-block;
+  background: var(--rojo);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+.s1-tag.outline {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+}
+.s1-bottom {
+  position: relative; z-index: 2;
+  padding: 20px 56px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+.s1-stat { }
+.s1-stat .n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: white;
+  line-height: 1;
+}
+.s1-stat .l {
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+
+/* ─── SLIDE 2: INTRO ─── */
+.s2 {
+  background: var(--blanco);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.s2-left {
+  background: var(--azul);
+  padding: 52px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s2-right {
+  padding: 52px 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.slide-label {
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 12px;
+}
+.slide-label.dark {
+  color: var(--gris-mid);
+}
+.s2-left h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px;
+  color: white;
+  line-height: 1;
+  margin-bottom: 20px;
+}
+.s2-left p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.s2-right h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rojo);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.expertise-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eee;
+}
+.expertise-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.exp-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: var(--azul);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.exp-title { font-size: 14px; font-weight: 600; color: var(--negro); margin-bottom: 3px; }
+.exp-desc { font-size: 12px; color: var(--gris-mid); line-height: 1.5; }
+
+/* ─── SLIDE 3: EL PROBLEMA ─── */
+.s3 {
+  background: var(--negro);
+  padding: 52px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s3 .slide-label { color: var(--rojo); }
+.s3 h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 54px;
+  color: white;
+  line-height: 1;
+  margin-bottom: 8px;
+  max-width: 700px;
+}
+.s3 .subhead {
+  font-size: 15px;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+.problema-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.prob-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 18px;
+}
+.prob-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 40px;
+  color: var(--rojo);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.prob-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.5;
+}
+
+/* ─── SLIDE 4: LO QUE HAGO ─── */
+.s4 {
+  background: var(--gris);
+  padding: 52px 56px;
+}
+.s4 h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px;
+  color: var(--azul);
+  margin-bottom: 8px;
+}
+.s4 .subhead {
+  font-size: 14px; color: var(--gris-mid); margin-bottom: 32px;
+  max-width: 600px; line-height: 1.6;
+}
+.pilares-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.pilar {
+  background: white;
+  border-radius: 10px;
+  padding: 22px;
+  border-top: 3px solid var(--rojo);
+}
+.pilar-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px;
+  color: #e0e0e0;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.pilar h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.pilar p { font-size: 12.5px; color: #555; line-height: 1.6; }
+
+/* ─── SLIDE 5: PROYECTOS → DEPORTE ─── */
+.s5 {
+  background: white;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+}
+.s5-left {
+  background: var(--rojo);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s5-left .slide-label { color: rgba(255,255,255,0.5); }
+.s5-left h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 50px;
+  color: white;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.s5-left p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.s5-right {
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.proyecto-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #eee;
+  align-items: center;
+}
+.proy-badge {
+  background: var(--azul);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 8px 6px;
+  border-radius: 6px;
+  line-height: 1.4;
+}
+.proy-badge.rojo { background: var(--rojo); }
+.proy-badge.oro { background: var(--oro); }
+.proy-badge.verde { background: #1a6b3a; }
+.proy-title { font-size: 13px; font-weight: 600; color: var(--negro); margin-bottom: 3px; }
+.proy-desc { font-size: 11.5px; color: #666; line-height: 1.5; }
+.proy-arrow {
+  font-size: 9px;
+  color: var(--rojo);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ─── SLIDE 6: HERRAMIENTAS LFA ─── */
+.s6 {
+  background: var(--azul);
+  padding: 48px 56px;
+}
+.s6 .slide-label { color: rgba(255,255,255,0.4); }
+.s6 h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px;
+  color: white;
+  margin-bottom: 8px;
+}
+.s6 .subhead {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 30px;
+  max-width: 620px;
+}
+.herr-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.herr-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 20px;
+}
+.herr-icon {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.herr-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.herr-desc { font-size: 12px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+.herr-stat {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--rojo);
+  margin-top: 10px;
+}
+
+/* ─── SLIDE 7: DATOS Y DIAGNÓSTICO ─── */
+.s7 {
+  background: white;
+  padding: 48px 56px;
+}
+.s7 h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px;
+  color: var(--negro);
+  margin-bottom: 6px;
+}
+.s7 .subhead {
+  font-size: 13px; color: var(--gris-mid); margin-bottom: 28px;
+}
+.datos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.dato-bloque {
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 20px;
+}
+.dato-bloque h4 {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+.dato-bloque h4.r { color: var(--rojo); }
+.dato-bloque h4.a { color: var(--azul); }
+.dato-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 5px 0;
+  border-bottom: 1px solid #f5f5f5;
+  font-size: 12.5px;
+  color: #444;
+}
+.dato-row:last-child { border-bottom: none; }
+.dato-val { font-weight: 700; color: var(--negro); font-size: 14px; }
+.dato-val.r { color: var(--rojo); }
+.dato-val.g { color: #1a6b3a; }
+
+/* ─── SLIDE 8: ESTRATEGIA ─── */
+.s8 {
+  background: var(--negro);
+  padding: 48px 56px;
+}
+.s8 .slide-label { color: var(--rojo); }
+.s8 h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 44px;
+  color: white;
+  margin-bottom: 8px;
+}
+.s8 .subhead {
+  font-size: 13px; color: rgba(255,255,255,0.45); margin-bottom: 30px;
+}
+.ejes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.eje-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px;
+  padding: 18px;
+  border-left: 3px solid var(--rojo);
+}
+.eje-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  color: rgba(255,255,255,0.1);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.eje-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+.eje-desc { font-size: 11.5px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+.eje-kpi {
+  font-size: 10px;
+  color: var(--rojo);
+  font-weight: 600;
+  margin-top: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* ─── SLIDE 9: POR QUÉ YO ─── */
+.s9 {
+  background: white;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.s9-left {
+  background: var(--gris);
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s9-right {
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.s9-left h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 46px;
+  color: var(--azul);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.s9-left .subhead {
+  font-size: 13px; color: #666; line-height: 1.7; margin-bottom: 24px;
+}
+.diferenciador {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.dif-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--rojo);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.dif-text strong { font-size: 13px; color: var(--negro); display: block; margin-bottom: 2px; }
+.dif-text span { font-size: 12px; color: #666; }
+.s9-right h3 {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--azul); margin-bottom: 20px;
+}
+.result-box {
+  background: var(--azul);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.result-box .r-label {
+  font-size: 10px; color: rgba(255,255,255,0.5); letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.result-box .r-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; color: white; line-height: 1; margin-bottom: 4px;
+}
+.result-box .r-desc { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+/* ─── SLIDE 10: CIERRE ─── */
+.s10 {
+  background: var(--rojo);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.s10-bg-shape {
+  position: absolute;
+  bottom: -60px; right: -60px;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.15);
+}
+.s10-bg-shape2 {
+  position: absolute;
+  top: -40px; left: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+.s10-content {
+  position: relative; z-index: 1;
+  padding: 52px 56px;
+}
+.s10-content .slide-label { color: rgba(255,255,255,0.55); }
+.s10-content h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 68px;
+  color: white;
+  line-height: 0.95;
+  margin-bottom: 20px;
+  max-width: 700px;
+}
+.s10-content p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.8);
+  max-width: 560px;
+  line-height: 1.6;
+  margin-bottom: 36px;
+  font-weight: 300;
+}
+.s10-contact {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.contact-item {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+.contact-item strong {
+  display: block;
+  font-size: 15px;
+  color: white;
+  margin-bottom: 2px;
+}
+
+/* PRINT HELPER */
+@media print {
+  body { background: white; padding: 0; gap: 0; }
+  .slide { page-break-after: always; width: 100%; min-height: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SLIDE 1: PORTADA ══ -->
+<div class="slide s1">
+  <div class="s1-bg"></div>
+  <div class="s1-stripe"></div>
+  <div class="s1-stripe-2"></div>
+  <div class="s1-content">
+    <p class="s1-eyebrow">Propuesta estratégica · LFA · 2026–2030</p>
+    <div class="s1-name">JOEL<br>HERNÁNDEZ</div>
+    <p class="s1-title">Consultor en Estrategia Digital, Medios y Storytelling</p>
+    <div>
+      <span class="s1-tag">Digital</span>
+      <span class="s1-tag">Medios</span>
+      <span class="s1-tag">Narrativa</span>
+      <span class="s1-tag outline">LFA 2023–2024</span>
+    </div>
+  </div>
+  <div class="s1-bottom">
+    <div class="s1-stat"><div class="n">2 Años</div><div class="l">experiencia directa con la LFA</div></div>
+    <div class="s1-stat"><div class="n">$100M</div><div class="l">inversión GSCP en la liga</div></div>
+    <div class="s1-stat"><div class="n">46M</div><div class="l">fans de NFL en México — audiencia objetivo</div></div>
+    <div class="s1-stat"><div class="n">LA2028</div><div class="l">la mayor palanca del fútbol americano MX</div></div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 2: INTRODUCCIÓN ══ -->
+<div class="slide s2">
+  <div class="s2-left">
+    <p class="slide-label">01 — Quién soy</p>
+    <h2>ESTRATEGIA<br>QUE MUEVE<br>AUDIENCIAS.</h2>
+    <p>No soy un proveedor de contenido. Soy un estratega que entiende cómo se construye narrativa, cómo se mueve la conversación pública y cómo se convierte un objetivo —deportivo, comercial o reputacional— en resultados medibles.</p>
+    <br>
+    <p style="color:rgba(255,255,255,0.5);font-size:13px;">He trabajado en campañas de alto impacto en contextos donde la narrativa lo era todo. Ahora traigo ese mismo nivel de rigor al deporte.</p>
+  </div>
+  <div class="s2-right">
+    <h3>Lo que hago — aplicado a la LFA</h3>
+    <div class="expertise-item">
+      <div class="exp-icon">📍</div>
+      <div>
+        <div class="exp-title">Posicionamiento de narrativa</div>
+        <div class="exp-desc">Identifico dónde está la conversación del fan, quién la domina y cómo la LFA puede tomar el control de su propia historia en medios digitales.</div>
+      </div>
+    </div>
+    <div class="expertise-item">
+      <div class="exp-icon">📊</div>
+      <div>
+        <div class="exp-title">Decisiones basadas en data</div>
+        <div class="exp-desc">Microsegmentación de audiencias, análisis de comportamiento y ajuste de mensajes en tiempo real — exactamente como en campañas electorales de alto presupuesto.</div>
+      </div>
+    </div>
+    <div class="expertise-item">
+      <div class="exp-icon">⚡</div>
+      <div>
+        <div class="exp-title">Gestión de narrativa en crisis</div>
+        <div class="exp-desc">Cuando ocurre un incidente o una controversia en la liga, el silencio es el enemigo. Tengo protocolo de respuesta y experiencia en contención de narrativa adversa.</div>
+      </div>
+    </div>
+    <div class="expertise-item" style="border:none;margin:0;padding:0;">
+      <div class="exp-icon">🏈</div>
+      <div>
+        <div class="exp-title">Conocimiento del juego y del mercado</div>
+        <div class="exp-desc">2 años manejando medios de la LFA. Entiendo el producto, los equipos, los players y la audiencia. No llego a aprender — llego a escalar.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 3: EL PROBLEMA ══ -->
+<div class="slide s3">
+  <p class="slide-label">02 — El diagnóstico</p>
+  <h2>LA LFA TIENE TODO.<br>LE FALTA CONTARLO.</h2>
+  <p class="subhead" style="color:rgba(255,255,255,0.5);">El problema no es el producto. Es la arquitectura de comunicación.</p>
+  <div class="problema-grid">
+    <div class="prob-card">
+      <div class="prob-num">93K</div>
+      <div class="prob-label">Seguidores en Instagram. La liga de fútbol americano más grande de México. El potencial real: +2 millones.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">0</div>
+      <div class="prob-label">Cuentas oficiales verificadas de la LFA en TikTok — la plataforma donde la Gen Z decide qué deporte seguir.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">46M</div>
+      <div class="prob-label">Fans de NFL en México que no saben que existe una liga profesional en su propio país. El mayor mercado sin conquistar.</div>
+    </div>
+    <div class="prob-card">
+      <div class="prob-num">3,500</div>
+      <div class="prob-label">Asistencia promedio por partido. Con la inversión de $100M de GSCP, la meta posible es 10,000+ en 3 años.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 4: LO QUE HAGO ══ -->
+<div class="slide s4">
+  <p class="slide-label dark">03 — Mi propuesta de valor</p>
+  <h2>TRES PILARES.<br>UNA SOLA DIRECCIÓN.</h2>
+  <p class="subhead">Mi trabajo con la LFA se estructura en tres capacidades concretas que ninguna agencia de contenido tiene: estrategia de narrativa, data aplicada al fandom y gestión de conversación pública.</p>
+  <div class="pilares-grid">
+    <div class="pilar">
+      <div class="pilar-n">01</div>
+      <h3>Posicionamiento y Narrativa</h3>
+      <p>Construyo el relato de la liga semana a semana. No solo qué publicar — <strong>qué historia está viviendo la LFA</strong> en este momento y cómo cada pieza de contenido la hace avanzar. El partido es el clímax de 5 días de conversación, no un evento de 3 horas.</p>
+    </div>
+    <div class="pilar">
+      <div class="pilar-n">02</div>
+      <h3>Data e Inteligencia de Audiencia</h3>
+      <p>Identifico qué fan está en qué plataforma, qué lo mueve y cómo llegarlo con el mensaje correcto. <strong>Microsegmentación aplicada al fandom deportivo</strong>: el fan NFL casual, el universitario, la Gen Z en TikTok — cada uno necesita una estrategia distinta.</p>
+    </div>
+    <div class="pilar">
+      <div class="pilar-n">03</div>
+      <h3>Ecosistema Digital y Perfiles</h3>
+      <p>No bots. <strong>Perfiles reales con personas reales</strong> que amplían la conversación, blindan la narrativa y generan presencia sostenida. Probado en contextos de altísima presión comunicacional — campañas presidenciales y legislativas.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 5: PROYECTOS → DEPORTE ══ -->
+<div class="slide s5">
+  <div class="s5-left">
+    <p class="slide-label">04 — Proyectos clave</p>
+    <h2>LO QUE<br>HICE ANTES<br>FUNCIONA<br>AQUÍ.</h2>
+    <p>Cada proyecto que he ejecutado tiene una traducción directa al contexto deportivo. La lógica de narrativa de una campaña presidencial y la de una liga deportiva son más parecidas de lo que parece.</p>
+  </div>
+  <div class="s5-right">
+    <div class="proyecto-row">
+      <div class="proy-badge">Brexit<br>Data</div>
+      <div>
+        <div class="proy-title">Análisis de mensajes microsegmentados</div>
+        <div class="proy-desc">Modificar el storytelling en tiempo real con base en cómo responden las audiencias.</div>
+        <div class="proy-arrow">→ Aplicación LFA: ajustar narrativa de temporada semana a semana según comportamiento de fans en redes</div>
+      </div>
+    </div>
+    <div class="proyecto-row">
+      <div class="proy-badge rojo">Médicos<br>Brasil</div>
+      <div>
+        <div class="proy-title">Comunicación institucional + microsegmentación</div>
+        <div class="proy-desc">Creación de narrativas para posicionamiento de programa con mensajes en tiempo real.</div>
+        <div class="proy-arrow">→ Aplicación LFA: construcción de narrativa de liga por ciudad y por perfil de fan</div>
+      </div>
+    </div>
+    <div class="proyecto-row">
+      <div class="proy-badge oro">Campaña<br>Xóchitl</div>
+      <div>
+        <div class="proy-title">Discursos + líneas de comunicación en tierra</div>
+        <div class="proy-desc">Alinear mensaje digital con presencia física en territorio.</div>
+        <div class="proy-arrow">→ Aplicación LFA: campaña digital que convierte en asistencia real al estadio</div>
+      </div>
+    </div>
+    <div class="proyecto-row">
+      <div class="proy-badge verde">Monreal<br>Haces</div>
+      <div>
+        <div class="proy-title">Equipo digital de contención, ataque y defensa</div>
+        <div class="proy-desc">Coordinación de redes sociales en contexto de alta presión y visibilidad.</div>
+        <div class="proy-arrow">→ Aplicación LFA: protocolo de respuesta ante crisis de imagen y controversias en partido</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 6: HERRAMIENTAS ══ -->
+<div class="slide s6">
+  <p class="slide-label">05 — Herramientas digitales</p>
+  <h2>LAS MISMAS HERRAMIENTAS<br>QUE MUEVEN ELECCIONES,<br>AHORA MUEVEN FANS.</h2>
+  <p class="subhead">Mi stack de herramientas fue diseñado para contextos de alta presión, donde cada mensaje importa y cada dato cambia la estrategia.</p>
+  <div class="herr-grid">
+    <div class="herr-card">
+      <div class="herr-icon">👥</div>
+      <div class="herr-title">Perfiles en Redes Sociales</div>
+      <div class="herr-desc">Perfiles manejados por personas reales que amplifican la narrativa de la liga, generan conversación orgánica y blindan la imagen ante contenido adverso. A diferencia de bots, tienen vida sostenida.</div>
+      <div class="herr-stat">Aplicado en 4 campañas</div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">🗺️</div>
+      <div class="herr-title">Mapa de Actividad de Fans</div>
+      <div class="herr-desc">Visión territorial de dónde está el fan activo, zonas de crecimiento y áreas con resistencia. Reportes en tiempo real para tomar decisiones de contenido y paid media por ciudad o estado.</div>
+      <div class="herr-stat">8 franquicias, 8 mapas</div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">⚡</div>
+      <div class="herr-title">Brigadas Digitales</div>
+      <div class="herr-desc">Red de promotores digitales que activan la conversación antes, durante y después del partido. Cada brigada tiene un objetivo específico: asistencia, merchandising, streaming, reclutamiento de nuevos fans.</div>
+      <div class="herr-stat">Tiempo real · Multi-plataforma</div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">🎯</div>
+      <div class="herr-title">Microsegmentación de Mensajes</div>
+      <div class="herr-desc">El fan NFL casual recibe un mensaje distinto al universitario que jugó en la ONEFA. La Gen Z en TikTok ve contenido diferente al ejecutivo corporativo que decide asistir al Tazón. Cada segmento, su mensaje.</div>
+      <div class="herr-stat">3 perfiles de fan identificados</div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">📈</div>
+      <div class="herr-title">Análisis de Comportamiento</div>
+      <div class="herr-desc">Monitoreo de sentimiento en tiempo real, análisis de qué narrativa domina la conversación sobre la LFA y ajuste de estrategia basado en datos — no en intuición.</div>
+      <div class="herr-stat">Semanal durante temporada</div>
+    </div>
+    <div class="herr-card">
+      <div class="herr-icon">🚨</div>
+      <div class="herr-title">Protocolo de Crisis</div>
+      <div class="herr-desc">Ante cualquier incidente en estadio, controversia de jugador o cobertura negativa, activación de respuesta coordinada en menos de 2 horas. La narrativa de la LFA no puede quedarse sin voz.</div>
+      <div class="herr-stat">Respuesta &lt;2 horas</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 7: DATOS ══ -->
+<div class="slide s7">
+  <p class="slide-label dark">06 — El contexto con datos</p>
+  <h2>LOS NÚMEROS QUE<br>JUSTIFICAN LA INVERSIÓN.</h2>
+  <p class="subhead">La LFA está en el momento de mayor oportunidad de su historia. La data lo confirma.</p>
+  <div class="datos-grid">
+    <div class="dato-bloque">
+      <h4 class="a">El mercado disponible</h4>
+      <div class="dato-row"><span>Fans de NFL en México</span><span class="dato-val g">46 millones</span></div>
+      <div class="dato-row"><span>Mexicanos involucrados con el FA</span><span class="dato-val g">40 millones</span></div>
+      <div class="dato-row"><span>Fans activos LFA hoy</span><span class="dato-val r">~2 millones</span></div>
+      <div class="dato-row"><span>Gap — audiencia sin capturar</span><span class="dato-val r">38+ millones</span></div>
+      <div class="dato-row"><span>Inversión GSCP comprometida</span><span class="dato-val g">$100M / 7 años</span></div>
+    </div>
+    <div class="dato-bloque">
+      <h4 class="r">El gap digital (hoy)</h4>
+      <div class="dato-row"><span>Instagram @lfa_mex</span><span class="dato-val r">93,000</span></div>
+      <div class="dato-row"><span>Facebook engagement rate</span><span class="dato-val r">0.3% (muerto)</span></div>
+      <div class="dato-row"><span>TikTok oficial verificado</span><span class="dato-val r">No existe</span></div>
+      <div class="dato-row"><span>YouTube suscriptores</span><span class="dato-val r">~35,000</span></div>
+      <div class="dato-row"><span>Asistencia promedio/partido</span><span class="dato-val r">3,500</span></div>
+    </div>
+    <div class="dato-bloque">
+      <h4 class="a">El contexto ganador 2026–2028</h4>
+      <div class="dato-row"><span>Flag Football en LA2028</span><span class="dato-val g">México = Campeón Mundial</span></div>
+      <div class="dato-row"><span>Doc. Osos (Kalil / Griffin)</span><span class="dato-val g">Netflix / Disney modelo</span></div>
+      <div class="dato-row"><span>NFL en Azteca (juegos reg.)</span><span class="dato-val g">Activo</span></div>
+      <div class="dato-row"><span>Turistas NFL en México</span><span class="dato-val g">+15% 2025</span></div>
+      <div class="dato-row"><span>Canadienses redirigidos a MX</span><span class="dato-val g">+11.8% 2025</span></div>
+    </div>
+    <div class="dato-bloque">
+      <h4 class="a">Las metas posibles</h4>
+      <div class="dato-row"><span>Seguidores totales 2030</span><span class="dato-val g">2 millones</span></div>
+      <div class="dato-row"><span>TikTok en 12 meses</span><span class="dato-val g">100,000</span></div>
+      <div class="dato-row"><span>Asistencia promedio 2029</span><span class="dato-val g">10,000+</span></div>
+      <div class="dato-row"><span>Jugadores con perfil público</span><span class="dato-val g">20 en 3 años</span></div>
+      <div class="dato-row"><span>Posición deportiva en México</span><span class="dato-val g">#2 (detrás Liga MX)</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 8: ESTRATEGIA ══ -->
+<div class="slide s8">
+  <p class="slide-label">07 — La estrategia</p>
+  <h2>SEIS EJES.<br>UN SOLO OBJETIVO:<br>QUE TODOS HABLEN DE LA LFA.</h2>
+  <p class="subhead">Cada eje tiene responsable, KPI medible y plazo de ejecución. No es un plan de contenido — es un sistema de comunicación.</p>
+  <div class="ejes-grid">
+    <div class="eje-card">
+      <div class="eje-num">01</div>
+      <div class="eje-title">Héroes de la liga</div>
+      <div class="eje-desc">Serie documental de jugadores. El QB de los Caudillos debe ser tan conocido en Chihuahua como Checo Pérez en Jalisco.</div>
+      <div class="eje-kpi">↑ 5 jugadores con +10K seguidores propios</div>
+    </div>
+    <div class="eje-card">
+      <div class="eje-num">02</div>
+      <div class="eje-title">TikTok como canal #1</div>
+      <div class="eje-desc">Lanzamiento en 60 días. Publicación diaria en temporada. 3 formatos fijos nativos del canal. La Gen Z no puede no saber qué es la LFA.</div>
+      <div class="eje-kpi">↑ 100K seguidores en 6 meses</div>
+    </div>
+    <div class="eje-card">
+      <div class="eje-num">03</div>
+      <div class="eje-title">El partido = 5 días</div>
+      <div class="eje-desc">Lunes a domingo. Pre-partido, gameday y post-partido con contenido específico. El partido es el clímax, no el único evento.</div>
+      <div class="eje-kpi">↑ +40% engagement vs período anterior</div>
+    </div>
+    <div class="eje-card">
+      <div class="eje-num">04</div>
+      <div class="eje-title">Relaciones con medios</div>
+      <div class="eje-desc">Vocería proactiva. Desk de prensa activo durante los 12 meses. Podcast propio. La LFA debe estar en ESPN, TUDN y Récord sin que pase algo grave.</div>
+      <div class="eje-kpi">↑ 30 apariciones en medios/temporada</div>
+    </div>
+    <div class="eje-card">
+      <div class="eje-num">05</div>
+      <div class="eje-title">"Tu liga ya existe"</div>
+      <div class="eje-desc">Campaña dirigida al fan NFL en México. 46 millones de personas que aman el fútbol americano y no saben que hay una liga profesional en su país.</div>
+      <div class="eje-kpi">↑ +25% asistencia Tazón México</div>
+    </div>
+    <div class="eje-card">
+      <div class="eje-num">06</div>
+      <div class="eje-title">Flag Football + LA2028</div>
+      <div class="eje-desc">México es campeón mundial. El deporte debuta en Olimpiadas 2028. La LFA debe ser el hogar comunicativo de esa historia antes de que alguien más la cuente.</div>
+      <div class="eje-kpi">↑ Cobertura mediática olímpica 2027–28</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 9: POR QUÉ YO ══ -->
+<div class="slide s9">
+  <div class="s9-left">
+    <p class="slide-label dark">08 — Por qué yo</p>
+    <h2>NO SOY<br>UNA AGENCIA.<br>SOY EL<br>ESTRATEGA.</h2>
+    <p class="subhead">La diferencia entre una agencia de contenido y un estratega de narrativa es la misma que entre un publicista y un director de campaña. Yo no produzco posts — construyo el sistema que hace que la gente hable de la LFA.</p>
+    <div class="diferenciador">
+      <div class="dif-num">1</div>
+      <div class="dif-text">
+        <strong>Ya conozco la liga</strong>
+        <span>2 años gestionando medios de la LFA. No llego a aprender — llego a escalar lo que ya sé que funciona.</span>
+      </div>
+    </div>
+    <div class="diferenciador">
+      <div class="dif-num">2</div>
+      <div class="dif-text">
+        <strong>Entiendo el juego en EE.UU.</strong>
+        <span>La LFA quiere copiar el modelo NFL. Yo sé por qué eso no funciona y cuál es el modelo correcto.</span>
+      </div>
+    </div>
+    <div class="diferenciador">
+      <div class="dif-num">3</div>
+      <div class="dif-text">
+        <strong>Presión real, resultados reales</strong>
+        <span>Campañas presidenciales, legislativas, internacionales. El fútbol americano es menos caótico que eso.</span>
+      </div>
+    </div>
+  </div>
+  <div class="s9-right">
+    <h3>Resultados que puedo comprometer</h3>
+    <div class="result-box">
+      <div class="r-label">Año 1 — Temporada 2026</div>
+      <div class="r-num">2X</div>
+      <div class="r-desc">Duplicar seguidores en redes sociales vs. línea base actual. TikTok en 100K. YouTube en 80K suscriptores.</div>
+    </div>
+    <div class="result-box">
+      <div class="r-label">Año 2 — Temporada 2027</div>
+      <div class="r-num">10K</div>
+      <div class="r-desc">Asistencia promedio meta en mercados principales. 500K seguidores en TikTok. 20 jugadores con perfil público construido.</div>
+    </div>
+    <div class="result-box" style="background:var(--rojo);">
+      <div class="r-label">LA2028 — El momento olímpico</div>
+      <div class="r-num">Global</div>
+      <div class="r-desc">La LFA como referente del fútbol americano mexicano cuando el deporte debute en los Juegos Olímpicos de Los Ángeles.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 10: CIERRE ══ -->
+<div class="slide s10">
+  <div class="s10-bg-shape"></div>
+  <div class="s10-bg-shape2"></div>
+  <div class="s10-content">
+    <p class="slide-label">09 — La propuesta</p>
+    <h2>LA LFA TIENE<br>TODO LO QUE<br>NECESITA.<br>YO SÉ CÓMO<br>CONTARLO.</h2>
+    <p>$100 millones de inversión. Dueños de la NFL. 80 años de historia. 40 millones de fans. El único deporte olímpico donde México es campeón del mundo. Solo falta la estrategia de comunicación que convierta todo eso en conversación masiva.</p>
+    <div class="s10-contact">
+      <div class="contact-item">
+        <strong>Joel Hernández</strong>
+        Consultor — Digital / Medios / Storytelling
+      </div>
+      <div class="contact-item">
+        <strong>joelhernandezmtz@gmail.com</strong>
+        Disponible para reunión esta semana
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
